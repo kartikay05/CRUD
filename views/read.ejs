@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Read Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+</head>
+<body class="bg-zinc-900 text-white min-h-screen my-10 p-10">
+    <div class="mb-10 flex justify-between items-center">
+        <h1 class="text-3xl font-bold">All Users</h1>
+        <a href="/" class="text-blue-400 hover:underline">← Back to Home</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-10">
+        <% if (allUsers.length === 0) { %>
+            <p class="text-left text-red-500 text-2xl">No users found.</p>
+        <% } %>
+
+        <!-- Example User Card -->
+         <% allUsers.forEach(function(user){ %>
+            <div class="bg-zinc-800 rounded-lg overflow-hidden shadow-lg p-5 space-y-4">
+                <div class="w-full h-52 bg-zinc-700 rounded-md">
+                    <img src="<%= user.image %>" alt="User Image" class="w-full h-full object-cover rounded-md">
+                </div>
+                <h3 class="text-xl font-semibold"><%= user.name %></h3>
+                <h5 class="text-zinc-400"><%= user.email %></h5>
+                <div class="flex item-center justify-between gap-4">
+                    <a href="/edit/<%= user._id %>" class="text-blue-400 hover:underline">Edit User</a>
+                    <a href="/delete/<%= user._id %>" class="text-red-500 hover:underline">Delete User</a>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <% if (typeof success !== 'undefined') { %>
+    <script>
+      toastr.success("<%= success %>");
+    </script>
+  <% } %>
+</body>
+
+</html>

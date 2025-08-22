@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+</head>
+
+<body class="bg-zinc-900 text-white min-h-screen p-10">
+    <div class="mb-10 flex justify-between items-center">
+        <h1 class="text-3xl font-bold">Create User</h1>
+        <a href="/read" class="text-blue-400 hover:underline">View All Users →</a>
+    </div>
+
+    <form action="/create" method="POST" class="max-w-xl space-y-5">
+        <input type="text" name="name" placeholder="Name" required
+            class="w-full h-12 px-4 rounded-md bg-zinc-800 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+        <input type="email" name="email" placeholder="Email" required
+            class="w-full h-12 px-4 rounded-md bg-zinc-800 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+        <input type="url" name="image" placeholder="Image URL"
+            class="w-full h-12 px-4 rounded-md bg-zinc-800 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+        <input type="submit" value="Create User"
+            class="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-md font-semibold cursor-pointer" />
+    </form>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <% if (typeof success !== 'undefined') { %>
+    <script>
+      toastr.success("<%= success %>");
+    </script>
+  <% } %>
+</body>
+
+</html>

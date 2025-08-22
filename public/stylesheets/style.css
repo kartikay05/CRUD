@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gilroy', 'Times New Roman';
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+input:-webkit-autofill {
+  /* Tailwind bg-zinc-800 */
+  box-shadow: 0 0 0 1000px #27272a inset !important;
+  /* Tailwind text-white */
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input:-webkit-autofill::first-line {
+  font-family: inherit;
+  font-size: inherit;
+}
